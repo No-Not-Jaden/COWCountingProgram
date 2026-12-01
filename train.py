@@ -11,35 +11,35 @@ if __name__ == "__main__":
     model = YOLO("yolo26n.pt")
 
     results = model.train(
-        data="dataset/cow_dataset/cows.yaml",
+        data="dataset/cow_aerial_dataset_clean/cows.yaml",
 
-        epochs=100,
-        imgsz=640,
-        batch=8,
+        epochs=150,
+        imgsz=3000,
+        batch=1,
 
         device=0,
-        workers=4,
+        workers=1,
 
         amp=True,
         patience=15,
 
-        project="cow_training",
+        project="cow_aerial_super_high_res",
         name="ground_level_baseline",
-        exist_ok=True
+        exist_ok=False
     )
 
     # Evaluate on the test dataset
     model = YOLO(
-        "runs/detect/cow_training/ground_level_baseline/weights/best.pt"
+        "runs/detect/cow_aerial_high_res/ground_level_baseline2/weights/best.pt"
     )
 
     metrics = model.val(
-        data="dataset/cow_dataset/cows.yaml",
+        data="dataset/cow_aerial_dataset_clean/cows.yaml",
         split="test",
         device=0
     )
 
 
     # Export the model to ONNX format for deployment
-    path = model.export(format="onnx")  # Returns the path to the exported model
-    print("Exported Model Path: ", path)
+    #path = model.export(format="onnx")  # Returns the path to the exported model
+    #print("Exported Model Path: ", path)
