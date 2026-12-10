@@ -23,21 +23,11 @@ if __name__ == "__main__":
         amp=True,
         patience=15,
 
-        project="cow_aerial_super_high_res",
+        project="cow_n_3000_supertrain",
         name="ground_level_baseline",
         exist_ok=False
     )
 
-    # Evaluate on the test dataset
-    model = YOLO(
-        "runs/detect/cow_aerial_high_res/ground_level_baseline2/weights/best.pt"
-    )
-
-    metrics = model.val(
-        data="dataset/cow_aerial_dataset_clean/cows.yaml",
-        split="test",
-        device=0
-    )
 
 
     # Export the model to ONNX format for deployment
